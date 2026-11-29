@@ -28,13 +28,15 @@ import {
   Phone,
   LocateFixed,
   Utensils,
-  DoorOpen,
   AlertCircle,
+  Map,
 } from 'lucide-react';
 import { ChatMessage } from '../components/ChatMessage';
 import { LanguageSelector } from '../components/Navbar';
 import { PictogramChip } from '../components/PictogramChip';
 import { RouteCard } from '../components/RouteCard';
+import { LiveMatchTicker } from '../components/LiveMatchTicker';
+import { InteractiveConcourseMap } from '../components/InteractiveConcourseMap';
 import { useSpeech } from '../hooks/useSpeech';
 import { useLanguage } from '../context/LanguageContext';
 import { fanChat, fanNavigate } from '../services/api';
@@ -72,6 +74,7 @@ export default function FanCompanion() {
   const [navLoading, setNavLoading]     = useState(false);
   // Fix #2: navigation error state — no longer silently swallowed
   const [navError, setNavError]         = useState<string | null>(null);
+  const [isMapOpen, setIsMapOpen]       = useState(false);
   const messagesEndRef                  = useRef<HTMLDivElement>(null);
   const inputRef                        = useRef<HTMLInputElement>(null);
   const { isListening, startListening, stopListening, speak, isSupported } = useSpeech();
@@ -141,9 +144,15 @@ export default function FanCompanion() {
       setActiveTab('chat');
       void sendMessage('Where can I buy food and drinks?');
     } else if (category === 'gates') {
-      setInput('Which gate should I use for section 201?');
+      setIsMapOpen(true);
+    } else if (category === 'medical') {
+      setInput('Where is the nearest emergency first aid or medical center?');
       setActiveTab('chat');
-      void sendMessage('Which gate should I use for section 201?');
+      void sendMessage('Where is the nearest emergency first aid or medical center?');
+    } else if (category === 'sensory') {
+      setInput('Where is the quiet sensory-friendly room located?');
+      setActiveTab('chat');
+      void sendMessage('Where is the quiet sensory-friendly room located?');
     }
   };
 
@@ -154,7 +163,10 @@ export default function FanCompanion() {
   ];
 
   return (
-    <main className="min-h-screen bg-concourse text-floodlight pt-14 pb-12" aria-label="Fan Companion">
+    <main className="min-h-screen bg-concourse text-floodlight pt-16 pb-16" aria-label="Fan Companion">
+      {/* ── Live Match & Concourse Alert Ticker ── */}
+      <LiveMatchTicker />
+
       {/* ── Hero Header ── */}
       <div className="pt-6 pb-4 px-4 sm:px-6 max-w-4xl mx-auto">
         {/* Title row */}
@@ -166,24 +178,31 @@ export default function FanCompanion() {
               FIFA World Cup 2026™
             </div>
             <h1 className="stadium-title text-3xl sm:text-4xl leading-none mb-1">{t('fan.title')}</h1>
-            <p className="text-[10px] tracking-widest uppercase font-bold text-[#E8A33D]/70 font-mono">
+            <p className="text-[10px] tracking-widest uppercase font-bold text-signal-amber/80 font-mono">
               {t('fan.subtitle')}
             </p>
           </div>
-          <div className="flex-shrink-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              onClick={() => setIsMapOpen(true)}
+              className="btn-ghost btn-sm flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-pitch-light hover:border-pitch/40"
+            >
+              <Map size={13} className="text-pitch" />
+              <span>Concourse Map</span>
+            </button>
             <LanguageSelector />
           </div>
         </div>
 
         {/* ── Ticket Widget ── */}
-        <div className="relative overflow-hidden rounded-2xl mb-6 bg-white/5 border border-white/10 shadow-md">
+        <div className="relative overflow-hidden rounded-2xl mb-6 bg-white/5 border border-white/10 shadow-xl">
           {/* top brand strip */}
-          <div className="h-1.5 w-full bg-[#1F6E43]" aria-hidden="true" />
+          <div className="h-1.5 w-full bg-gradient-to-r from-pitch via-signal-amber to-pitch" aria-hidden="true" />
 
           <div className="p-4 sm:p-5">
             {/* Live badge */}
-            <div className="flex items-center gap-2 mb-3 text-[#E8A33D] font-mono">
-              <span className="w-2 h-2 rounded-full bg-[#1F6E43] animate-pulse flex-shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-2 mb-3 text-signal-amber font-mono">
+              <span className="w-2 h-2 rounded-full bg-pitch animate-pulse flex-shrink-0" aria-hidden="true" />
               <span className="text-[10px] font-black uppercase tracking-wider">FIFA World Cup 2026 — Group Stage · Match 12</span>
             </div>
 
@@ -193,23 +212,23 @@ export default function FanCompanion() {
                 {/* Teams */}
                 <div className="flex items-center gap-3 mb-3">
                   <div className="text-center flex-shrink-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#1F6E43]/10 flex items-center justify-center text-sm font-black text-[#E8A33D] border border-white/10">US</div>
+                    <div className="w-10 h-10 rounded-xl bg-pitch/20 flex items-center justify-center text-sm font-black text-pitch-light border border-pitch/30 shadow-sm">US</div>
                     <p className="text-[10px] font-black text-floodlight/70 mt-1">USA</p>
                   </div>
                   <div className="flex-1 text-center">
-                    <div className="font-display text-2xl tracking-widest text-[#E8A33D] font-black">
+                    <div className="font-display text-2xl tracking-widest text-signal-amber font-black">
                       VS
                     </div>
                   </div>
                   <div className="text-center flex-shrink-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#1F6E43]/10 flex items-center justify-center text-sm font-black text-[#E8A33D] border border-white/10">EN</div>
+                    <div className="w-10 h-10 rounded-xl bg-pitch/20 flex items-center justify-center text-sm font-black text-pitch-light border border-pitch/30 shadow-sm">EN</div>
                     <p className="text-[10px] font-black text-floodlight/70 mt-1">ENG</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1.5 text-xs text-floodlight/60 mb-3 font-semibold">
-                  <LocateFixed size={11} className="text-[#E8A33D]" aria-hidden="true" />
-                  Lumen Field, Seattle · 19:00 PT
+                  <LocateFixed size={11} className="text-signal-amber" aria-hidden="true" />
+                  Lumen Field, Seattle · 19:00 PT · Turnstiles Open
                 </div>
 
                 {/* Meta row */}
@@ -219,38 +238,38 @@ export default function FanCompanion() {
                     { label: 'Gates',  value: 'G1 & G3' },
                     { label: 'Block',  value: 'N · Row 12' },
                   ].map((m) => (
-                    <div key={m.label} className="p-1.5 rounded-lg border border-white/8" style={{ background: 'rgba(255,255,255,0.05)' }}>
-                      <span className="block text-[8px] uppercase tracking-wider mb-0.5 text-[#E8A33D]/60 font-bold">{m.label}</span>
-                      <span className="font-bold text-floodlight">{m.value}</span>
+                    <div key={m.label} className="p-1.5 rounded-lg border border-white/8 bg-white/5">
+                      <span className="block text-[8px] uppercase tracking-wider mb-0.5 text-signal-amber font-mono font-bold">{m.label}</span>
+                      <span className="font-bold text-floodlight text-xs">{m.value}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Divider */}
-              <div className="hidden sm:block w-px bg-pitch/10" aria-hidden="true" />
+              <div className="hidden sm:block w-px bg-white/10" aria-hidden="true" />
 
               {/* Right — countdown + barcode */}
               <div className="sm:w-36 flex sm:flex-col items-center sm:items-end justify-between sm:justify-between gap-3">
                 <div>
-                  <div className="flex items-center gap-1 text-[9px] uppercase tracking-wider mb-0.5 text-[#E8A33D]/70 font-bold">
+                  <div className="flex items-center gap-1 text-[9px] uppercase tracking-wider mb-0.5 text-signal-amber font-bold font-mono">
                     <Clock size={9} aria-hidden="true" />
                     Kickoff In
                   </div>
-                  <span className="text-lg font-mono font-bold text-[#E8A33D]">
+                  <span className="text-lg font-mono font-black text-pitch-light">
                     3d 01h 05m
                   </span>
                 </div>
                 <div>
                   {/* Ticket icon */}
-                  <div className="flex items-center gap-1.5 mb-1 text-[#E8A33D]/60" style={{ justifyContent: 'flex-end' }}>
-                    <Ticket size={11} aria-hidden="true" />
-                    <span className="text-[8px] font-mono tracking-widest font-bold">WC2026-N12G3</span>
+                  <div className="flex items-center gap-1.5 mb-1 text-white/50" style={{ justifyContent: 'flex-end' }}>
+                    <Ticket size={11} className="text-pitch" aria-hidden="true" />
+                    <span className="text-[8px] font-mono tracking-widest font-bold text-white/70">WC2026-N12G3</span>
                   </div>
                   {/* Barcode bars */}
-                  <div className="h-8 w-32 rounded flex items-center justify-between px-2 overflow-hidden border border-white/10" style={{ background: 'rgba(255,255,255,0.04)' }} aria-hidden="true">
+                  <div className="h-8 w-32 rounded flex items-center justify-between px-2 overflow-hidden border border-white/10 bg-black/40" aria-hidden="true">
                     {[2,4,1,3,2,5,1,2,3,1,4,2,3,1].map((w, i) => (
-                      <div key={i} className="h-full rounded-sm" style={{ width:`${w}px`, background: i%3===0?'#1F6E43':'rgba(18, 24, 27, 0.4)' }} />
+                      <div key={i} className="h-full rounded-sm" style={{ width:`${w}px`, background: i%3===0?'#10b981':'rgba(255, 255, 255, 0.2)' }} />
                     ))}
                   </div>
                 </div>
@@ -267,9 +286,9 @@ export default function FanCompanion() {
             <span className="text-floodlight/70 text-xs">{t('fan.offlineMsg')}</span>
           </div>
         ) : (
-          <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#E8A33D]/70 mb-4">
-            <Wifi size={11} className="text-[#E8A33D]" aria-hidden="true" />
-            STADIUMPULSE AI ONLINE
+          <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-signal-amber/80 mb-4">
+            <Wifi size={11} className="text-pitch" aria-hidden="true" />
+            STADIUMPULSE AI ENGINE ONLINE · REAL-TIME TELEMETRY CONNECTED
           </div>
         )}
       </div>
@@ -280,7 +299,9 @@ export default function FanCompanion() {
           <PictogramChip label="Restrooms" icon={<Bath size={14} />} onClick={() => handlePictogramClick('restrooms')} />
           <PictogramChip label="Accessible" icon={<Accessibility size={14} />} onClick={() => handlePictogramClick('accessibility')} />
           <PictogramChip label="Food/Drinks" icon={<Utensils size={14} />} onClick={() => handlePictogramClick('food')} />
-          <PictogramChip label="Gates" icon={<DoorOpen size={14} />} onClick={() => handlePictogramClick('gates')} />
+          <PictogramChip label="Gate Map" icon={<Map size={14} />} onClick={() => handlePictogramClick('gates')} />
+          <PictogramChip label="First Aid" icon={<HeartPulse size={14} />} onClick={() => handlePictogramClick('medical')} />
+          <PictogramChip label="Sensory Quiet" icon={<BrainCircuit size={14} />} onClick={() => handlePictogramClick('sensory')} />
         </div>
       </div>
 
@@ -370,30 +391,70 @@ export default function FanCompanion() {
         {/* ── Navigate Panel ── */}
         <div id="panel-navigate" role="tabpanel" aria-labelledby="tab-navigate" hidden={activeTab!=='navigate'}>
           <div className="glass-card p-4 sm:p-6">
-            <div className="flex items-center gap-2 mb-5">
-              <Navigation2 size={16} className="text-[#E8A33D]" aria-hidden="true" />
-              <h2 className="font-semibold text-floodlight text-sm sm:text-base">Step-by-step Navigation</h2>
+            <div className="flex items-center justify-between mb-5 flex-wrap gap-2">
+              <div className="flex items-center gap-2">
+                <Navigation2 size={16} className="text-signal-amber" aria-hidden="true" />
+                <h2 className="font-semibold text-floodlight text-sm sm:text-base">Step-by-step Navigation</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsMapOpen(true)}
+                className="btn-ghost btn-sm flex items-center gap-1.5 text-[11px]"
+              >
+                <Map size={12} className="text-pitch" />
+                <span>Open Concourse Map</span>
+              </button>
             </div>
+
+            {/* Quick Wayfinding Presets */}
+            <div className="mb-5 p-3 rounded-xl bg-white/5 border border-white/10">
+              <span className="block text-[10px] font-mono uppercase font-bold text-signal-amber mb-2">
+                ⚡ Quick Wayfinding Shortcuts
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { from: 'Gate 1', to: 'Section 102' },
+                  { from: 'Gate 3', to: 'Medical Post Delta' },
+                  { from: 'North Stand', to: 'Accessible Elevators' },
+                  { from: 'Gate 5', to: 'Family Quiet Room' },
+                ].map((preset) => (
+                  <button
+                    key={`${preset.from}-${preset.to}`}
+                    type="button"
+                    onClick={() => {
+                      setNavFrom(preset.from);
+                      setNavTo(preset.to);
+                    }}
+                    className="px-2.5 py-1 rounded-lg text-[10px] font-mono bg-white/5 hover:bg-pitch/20 hover:text-pitch-light border border-white/10 text-white/80 transition-all flex items-center gap-1"
+                  >
+                    <span>{preset.from}</span>
+                    <span className="text-white/40">&rarr;</span>
+                    <span>{preset.to}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <form onSubmit={(e) => void handleNavigate(e)} className="space-y-4" aria-label="Navigation form">
               <div>
-                <label htmlFor="nav-from" className="block text-xs font-bold text-[#E8A33D] mb-1.5">{t('fan.from')}</label>
+                <label htmlFor="nav-from" className="block text-xs font-bold text-signal-amber mb-1.5 font-mono">{t('fan.from')}</label>
                 <input id="nav-from" type="text" value={navFrom} onChange={(e) => setNavFrom(e.target.value)}
-                  placeholder="Gate 1, North Stand, Parking..."
-                  className="w-full px-4 py-2.5 sm:py-3 rounded-xl text-xs text-floodlight bg-white/5 border border-white/10 focus:outline-none focus:border-white/50 transition-colors"
+                  placeholder="Gate 1, North Stand, Parking Lot B..."
+                  className="w-full px-4 py-2.5 sm:py-3 rounded-xl text-xs text-floodlight bg-white/5 border border-white/10 focus:outline-none focus:border-pitch transition-colors"
                   required aria-required="true" />
               </div>
               <div>
-                <label htmlFor="nav-to" className="block text-xs font-bold text-[#E8A33D] mb-1.5">{t('fan.to')}</label>
+                <label htmlFor="nav-to" className="block text-xs font-bold text-signal-amber mb-1.5 font-mono">{t('fan.to')}</label>
                 <input id="nav-to" type="text" value={navTo} onChange={(e) => setNavTo(e.target.value)}
                   placeholder="Section 201, Medical Post, Gate 8..."
-                  className="w-full px-4 py-2.5 sm:py-3 rounded-xl text-xs text-floodlight bg-white/5 border border-white/10 focus:outline-none focus:border-white/50 transition-colors"
+                  className="w-full px-4 py-2.5 sm:py-3 rounded-xl text-xs text-floodlight bg-white/5 border border-white/10 focus:outline-none focus:border-pitch transition-colors"
                   required aria-required="true" />
               </div>
               <button type="submit" disabled={navLoading||!navFrom||!navTo}
                 className="btn-pulse w-full disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 aria-busy={navLoading}>
                 <MapPin size={14} aria-hidden="true" />
-                {navLoading ? 'Finding route...' : t('fan.findRoute')}
+                {navLoading ? 'Calculating optimal AI path...' : t('fan.findRoute')}
               </button>
             </form>
 
@@ -450,6 +511,17 @@ export default function FanCompanion() {
           </div>
         </div>
       </div>
+
+      {/* Interactive Concourse Wayfinding Map Modal */}
+      <InteractiveConcourseMap
+        isOpen={isMapOpen}
+        onClose={() => setIsMapOpen(false)}
+        mode="fan"
+        onSelectGate={(gate) => {
+          setNavTo(gate.name);
+          setActiveTab('navigate');
+        }}
+      />
     </main>
   );
 }
