@@ -18,12 +18,16 @@ import {
   Building2,
   CheckCircle,
   User,
+  Map,
+  Radio,
 } from 'lucide-react';
 import { CrowdChart } from '../components/CrowdChart';
 import { AlertCard } from '../components/AlertCard';
 import { RecommendationPanel } from '../components/RecommendationPanel';
 import { LoginModal } from '../components/LoginModal';
 import { PulseLine } from '../components/PulseLine';
+import { InteractiveConcourseMap } from '../components/InteractiveConcourseMap';
+import { EmergencyBroadcastModal } from '../components/EmergencyBroadcastModal';
 import { useAuth } from '../hooks/useAuth';
 import { useWebSocket } from '../hooks/useWebSocket';
 import { triggerOpsAlert, getOpsRecommendations } from '../services/api';
@@ -40,6 +44,8 @@ export default function OpsDashboard() {
   // Fix #2: error states for ops actions — no longer silently swallowed
   const [recsError, setRecsError] = useState<string | null>(null);
   const [alertError, setAlertError] = useState<string | null>(null);
+  const [isMapOpen, setIsMapOpen] = useState(false);
+  const [isBroadcastOpen, setIsBroadcastOpen] = useState(false);
 
   const refreshRecommendations = useCallback(async () => {
     setRecsLoading(true);
@@ -72,7 +78,7 @@ export default function OpsDashboard() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-concourse pt-14">
+      <div className="min-h-screen bg-concourse pt-20 flex items-center justify-center">
         <LoginModal onLogin={signIn} loading={authLoading} error={authError} />
       </div>
     );
@@ -95,13 +101,13 @@ export default function OpsDashboard() {
     {
       label: 'Critical Gates',
       value: criticalGates,
-      color: criticalGates > 0 ? '#C23B3B' : '#1F6E43',
+      color: criticalGates > 0 ? '#C23B3B' : '#10b981',
       icon: <Siren size={16} aria-hidden="true" />,
     },
     {
       label: 'High Alert',
       value: highGates,
-      color: highGates > 0 ? '#E8A33D' : '#1F6E43',
+      color: highGates > 0 ? '#E8A33D' : '#10b981',
       icon: <AlertTriangle size={16} aria-hidden="true" />,
     },
     {
@@ -113,7 +119,7 @@ export default function OpsDashboard() {
   ];
 
   return (
-    <main className="min-h-screen bg-concourse text-floodlight pt-14 pb-10" aria-label="Operations Command Center">
+    <main className="min-h-screen bg-concourse text-floodlight pt-16 pb-12" aria-label="Operations Command Center">
       {/* Vital Pulse Banner (full-width) */}
       <PulseLine
         size="full"
@@ -126,23 +132,43 @@ export default function OpsDashboard() {
           {/* Title */}
           <div>
             <div className="flex items-center gap-2 mb-0.5">
-              <Shield size={18} className="text-[#3B7EC2]" aria-hidden="true" />
-              <h1 className="stadium-title text-2xl text-[#F5F7F4]">{t('ops.title')}</h1>
+              <Shield size={18} className="text-pitch-light" aria-hidden="true" />
+              <h1 className="stadium-title text-2xl text-white">{t('ops.title')}</h1>
             </div>
-            <p className="text-[10px] tracking-widest uppercase font-bold font-mono text-[#3B7EC2]/70">
+            <p className="text-[10px] tracking-widest uppercase font-bold font-mono text-signal-amber">
               {t('ops.subtitle')}
             </p>
           </div>
 
           {/* Controls */}
           <div className="flex items-center gap-2 flex-wrap">
+            {/* Concourse map trigger */}
+            <button
+              onClick={() => setIsMapOpen(true)}
+              className="btn-ghost btn-sm flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-pitch-light hover:border-pitch/40"
+              aria-label="Open concourse map"
+            >
+              <Map size={13} className="text-pitch" />
+              <span>Concourse Map</span>
+            </button>
+
+            {/* Broadcast modal trigger */}
+            <button
+              onClick={() => setIsBroadcastOpen(true)}
+              className="btn-ghost btn-sm flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-away-red hover:border-away-red/40"
+              aria-label="Dispatch emergency broadcast"
+            >
+              <Radio size={13} className="text-away-red animate-pulse" />
+              <span>Broadcast</span>
+            </button>
+
             {/* Connection status */}
             <div
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold tracking-wider"
               style={{
-                backgroundColor: connected ? 'rgba(31, 110, 67, 0.08)' : 'rgba(194, 59, 59, 0.08)',
-                border: `1px solid ${connected ? 'rgba(31, 110, 67, 0.25)' : 'rgba(194, 59, 59, 0.25)'}`,
-                color: connected ? '#1F6E43' : '#C23B3B',
+                backgroundColor: connected ? 'rgba(16, 185, 129, 0.1)' : 'rgba(194, 59, 59, 0.1)',
+                border: `1px solid ${connected ? 'rgba(16, 185, 129, 0.3)' : 'rgba(194, 59, 59, 0.3)'}`,
+                color: connected ? '#10b981' : '#C23B3B',
               }}
               role="status"
               aria-label={connected ? 'WebSocket connected' : 'WebSocket reconnecting'}
@@ -157,7 +183,7 @@ export default function OpsDashboard() {
 
             {/* User */}
             <div className="flex items-center gap-1.5 text-[10px] text-white/50 font-mono font-bold bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-              <User size={12} className="text-[#3B7EC2]" aria-hidden="true" />
+              <User size={12} className="text-pitch-light" aria-hidden="true" />
               <span className="max-w-[130px] truncate">{user?.email}</span>
             </div>
 
@@ -321,6 +347,23 @@ export default function OpsDashboard() {
           </div>
         </div>
       </div>
+
+      {/* Staff Interactive Stadium Concourse Map Modal */}
+      <InteractiveConcourseMap
+        isOpen={isMapOpen}
+        onClose={() => setIsMapOpen(false)}
+        mode="ops"
+        onSelectGate={(gate) => {
+          // Focus or trigger simulation for this gate
+          void triggerOpsAlert(gate.id);
+        }}
+      />
+
+      {/* Staff Emergency Broadcast Center Modal */}
+      <EmergencyBroadcastModal
+        isOpen={isBroadcastOpen}
+        onClose={() => setIsBroadcastOpen(false)}
+      />
     </main>
   );
 }

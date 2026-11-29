@@ -26,39 +26,31 @@ export function LoginModal({ onLogin, loading, error }: LoginModalProps) {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-8" aria-label="Login page">
+    <div className="w-full flex items-center justify-center px-4 py-8" aria-label="Login page">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
         className="w-full max-w-sm"
       >
-        <div className="glass-card p-6 sm:p-8">
+        <div className="glass-card p-6 sm:p-8 border border-white/10 shadow-2xl">
           {/* Header */}
           <div className="text-center mb-7">
             {/* Trophy + Shield stacked icon */}
             <div className="relative w-16 h-16 mx-auto mb-4">
               <div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(31, 110, 67, 0.2), rgba(59, 126, 194, 0.15))',
-                  border: '1px solid rgba(59, 126, 194, 0.25)',
-                }}
+                className="w-16 h-16 rounded-2xl flex items-center justify-center bg-pitch/10 border border-pitch/30 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
               >
-                <Shield size={30} className="text-[#3B7EC2]" aria-hidden="true" />
+                <Shield size={30} className="text-pitch-light" aria-hidden="true" />
               </div>
               <div
-                className="absolute -bottom-1 -right-1 w-7 h-7 rounded-lg flex items-center justify-center"
-                style={{
-                  background: 'linear-gradient(135deg, #1F6E43, #3B7EC2)',
-                  boxShadow: '0 2px 8px rgba(31, 110, 67, 0.3)',
-                }}
+                className="absolute -bottom-1 -right-1 w-7 h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-pitch to-assist-blue shadow-md"
               >
-                <Trophy size={14} className="text-[#F5F7F4]" aria-hidden="true" />
+                <Trophy size={14} className="text-white" aria-hidden="true" />
               </div>
             </div>
-            <h1 className="font-display font-black text-xl text-white mb-1 tracking-tight">{t('ops.login')}</h1>
-            <p className="text-white/40 text-xs tracking-wider uppercase font-mono">FIFA World Cup 2026 · Stadium Ops</p>
+            <h1 className="font-display font-black text-2xl text-white mb-1 tracking-tight">{t('ops.login')}</h1>
+            <p className="text-signal-amber text-xs tracking-wider uppercase font-mono font-bold">FIFA World Cup 2026™ · Staff Ops</p>
           </div>
 
           {/* Demo credentials */}
