@@ -54,8 +54,6 @@
     background-image: linear-gradient(to right, #ffffff08 1px, transparent 1px),
                       linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
     background-size: 4rem 4rem;
-    mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%);
   }
 
   /* Spinner utility — no border weirdness */
@@ -351,8 +349,11 @@
   .rotate-y-180 {
     transform: rotateY(180deg);
   }
-  .group-hover\:rotate-y-180:hover {
+  .group:hover .group-hover-flip {
     transform: rotateY(180deg);
+  }
+  .flip-active {
+    transform: rotateY(180deg) !important;
   }
 
   /* ---- KPI Card accent ---- */

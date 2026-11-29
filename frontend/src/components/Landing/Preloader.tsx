@@ -22,7 +22,7 @@ export function Preloader() {
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.04, transition: { duration: 0.7, ease: 'easeInOut' } }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-concourse overflow-hidden"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-concourse overflow-hidden"
       role="progressbar"
       aria-valuenow={Math.min(progress, 100)}
       aria-valuemin={0}

@@ -37,116 +37,67 @@ export function Navbar() {
   ];
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-black/50 backdrop-blur-md border-b border-white/10' : 'bg-transparent border-b border-transparent'}`}
-      aria-label="Main navigation"
-    >
-      {/* Brand Color Strip */}
-      <div
-        className="h-1 w-full"
-        style={{ background: 'linear-gradient(90deg, #10b981 0%, #059669 100%)' }}
-        aria-hidden="true"
-      />
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-black/80 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/20' : 'bg-concourse/60 backdrop-blur-sm border-b border-white/5'}`}
+        aria-label="Main navigation"
+      >
+        {/* Brand Color Strip */}
+        <div
+          className="h-1 w-full"
+          style={{ background: 'linear-gradient(90deg, #10b981 0%, #34d399 50%, #059669 100%)' }}
+          aria-hidden="true"
+        />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-        {/* Brand */}
-        <Link to="/" className="flex items-center gap-2 flex-shrink-0 group" aria-label="StadiumPulse home">
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105 bg-pitch/10 border border-pitch/20"
-          >
-            <Leaf size={16} className="text-pitch" strokeWidth={2.5} aria-hidden="true" />
-          </div>
-          <div className="flex flex-col leading-none">
-            <span
-              className="text-lg font-bold tracking-tight text-white inline-block"
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+          {/* Brand */}
+          <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 group" aria-label="StadiumPulse home">
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105 bg-pitch/15 border border-pitch/30 shadow-[0_0_12px_rgba(16,185,129,0.25)]"
             >
-              StadiumPulse
-            </span>
-            <span
-              className="text-[8px] font-bold tracking-widest uppercase font-mono hidden sm:block text-white/50"
-            >
-              Command Center
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
-          {navItems.map((item) => {
-            const isActive = location.pathname === item.to;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-150 border ${isActive ? 'bg-pitch/10 text-pitch border-pitch/20' : 'text-zinc-400 border-transparent hover:bg-white/5 hover:text-white'}`}
-                aria-current={isActive ? 'page' : undefined}
+              <Leaf size={16} className="text-pitch-light" strokeWidth={2.5} aria-hidden="true" />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span
+                className="text-lg font-black tracking-tight text-white inline-block font-display"
               >
-                {item.icon}
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Desktop Controls */}
-        <div className="hidden md:flex items-center gap-3">
-          <div className="flex items-center gap-1" role="group" aria-label="Language selector">
-            <Globe size={13} className="text-white/30" aria-hidden="true" />
-            {LANGUAGES.map((l) => (
-              <button
-                key={l.code}
-                onClick={() => setLanguage(l.code)}
-                className={`px-2 py-1 rounded-md text-[10px] font-mono font-bold transition-all duration-150 ${language === l.code ? 'bg-pitch text-white' : 'text-white/50 hover:bg-white/10'}`}
-                aria-pressed={language === l.code}
-                aria-label={`Switch to ${l.label}`}
+                Stadium<span className="stadium-title">Pulse</span>
+              </span>
+              <span
+                className="text-[8px] font-bold tracking-widest uppercase font-mono hidden sm:block text-white/50"
               >
-                {l.label}
-              </button>
-            ))}
-          </div>
-        </div>
+                FIFA WC 2026™ · Command Center
+              </span>
+            </div>
+          </Link>
 
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden p-2 rounded-lg transition-colors border text-white/60 border-white/15 hover:bg-white/5"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
-      </div>
-
-      {/* Mobile drawer */}
-      {mobileOpen && (
-        <div className="md:hidden px-4 pb-4 pt-2 space-y-3 border-t border-white/10 bg-black/90 backdrop-blur-md" role="menu">
-          <div className="flex flex-col gap-1">
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-2" aria-label="Primary navigation">
             {navItems.map((item) => {
               const isActive = location.pathname === item.to;
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  role="menuitem"
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all border ${isActive ? 'bg-pitch/10 text-pitch border-pitch/20' : 'text-zinc-400 border-transparent hover:bg-white/5 hover:text-white'}`}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-150 border ${isActive ? 'bg-pitch/15 text-pitch-light border-pitch/30 shadow-[0_0_12px_rgba(16,185,129,0.2)]' : 'text-zinc-400 border-transparent hover:bg-white/5 hover:text-white'}`}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   {item.icon}
-                  {item.label}
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
-          </div>
+          </nav>
 
-          <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-            <div className="flex items-center gap-1" role="group" aria-label="Language selector">
-              <Globe size={13} className="text-white/30" aria-hidden="true" />
+          {/* Desktop Controls */}
+          <div className="hidden md:flex items-center gap-3">
+            <div className="flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/10" role="group" aria-label="Language selector">
+              <Globe size={13} className="text-white/40 ml-1 mr-0.5" aria-hidden="true" />
               {LANGUAGES.map((l) => (
                 <button
                   key={l.code}
-                  onClick={() => { setLanguage(l.code); setMobileOpen(false); }}
-                  className={`px-2.5 py-1.5 rounded-md text-[10px] font-mono font-bold transition-all ${language === l.code ? 'bg-pitch text-white' : 'text-white/50 hover:bg-white/10'}`}
+                  onClick={() => setLanguage(l.code)}
+                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold transition-all duration-150 ${language === l.code ? 'bg-pitch text-white shadow-sm' : 'text-white/50 hover:bg-white/10 hover:text-white'}`}
                   aria-pressed={language === l.code}
                   aria-label={`Switch to ${l.label}`}
                 >
@@ -155,9 +106,70 @@ export function Navbar() {
               ))}
             </div>
           </div>
+
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden p-2 rounded-lg transition-colors border text-white/70 border-white/15 hover:bg-white/5 focus:outline-none"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
+
+        {/* Mobile drawer */}
+        {mobileOpen && (
+          <div className="md:hidden px-4 pb-4 pt-2 space-y-3 border-t border-white/10 bg-black/95 backdrop-blur-xl shadow-2xl relative z-50 animate-slide-up" role="menu">
+            <div className="flex flex-col gap-1.5 pt-1">
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    role="menuitem"
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all border ${isActive ? 'bg-pitch/15 text-pitch-light border-pitch/30' : 'text-zinc-300 border-transparent hover:bg-white/5 hover:text-white'}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {item.icon}
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
+              <span className="text-xs font-mono font-bold text-white/50 uppercase">Language:</span>
+              <div className="flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/10" role="group" aria-label="Language selector">
+                <Globe size={13} className="text-white/40 ml-1 mr-0.5" aria-hidden="true" />
+                {LANGUAGES.map((l) => (
+                  <button
+                    key={l.code}
+                    onClick={() => { setLanguage(l.code); setMobileOpen(false); }}
+                    className={`px-2 py-1 rounded text-[10px] font-mono font-bold transition-all ${language === l.code ? 'bg-pitch text-white' : 'text-white/50 hover:bg-white/10'}`}
+                    aria-pressed={language === l.code}
+                    aria-label={`Switch to ${l.label}`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Backdrop overlay for mobile menu */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden animate-fade-in"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
       )}
-    </nav>
+    </>
   );
 }
 
