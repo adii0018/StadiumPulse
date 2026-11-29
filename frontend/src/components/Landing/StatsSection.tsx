@@ -32,9 +32,10 @@ function CountUp({ end, duration = 2 }: { end: number; duration?: number }) {
 }
 
 const STATS = [
-  { end: 48,  suffix: '',  label: 'Nations',     color: '#10b981' },
-  { end: 104, suffix: '',  label: 'Matches',     color: '#E8A33D' },
-  { end: 16,  suffix: '+', label: 'Host Cities', color: '#3B7EC2' },
+  { end: 48,  suffix: '',   label: 'Qualified Nations', sub: 'Across 6 Continents', color: '#10b981' },
+  { end: 104, suffix: '',   label: 'Total Matches',     sub: '39-Day Tournament',   color: '#E8A33D' },
+  { end: 16,  suffix: '',   label: 'Host Cities',       sub: 'USA · Mexico · Canada', color: '#3B7EC2' },
+  { end: 6,   suffix: '.5M', label: 'Attending Fans',   sub: 'Live In Stadiums',    color: '#34d399' },
 ];
 
 export function StatsSection() {
@@ -61,33 +62,30 @@ export function StatsSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="text-[10px] font-mono font-bold uppercase tracking-[0.35em] text-floodlight/30 mb-2">
-            By The Numbers
+          <p className="text-[10px] font-mono font-bold uppercase tracking-[0.35em] text-signal-amber mb-2">
+            By The Numbers · FIFA World Cup 2026™
           </p>
-          <h2 className="text-3xl md:text-4xl font-black font-display uppercase tracking-wider text-floodlight">
-            The{' '}
-            <span className="stadium-title">Greatest</span>{' '}
-            Stage
+          <h2 className="text-3xl md:text-5xl font-black font-display uppercase tracking-wider text-floodlight">
+            The <span className="stadium-title">Greatest</span> Sporting Stage
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {STATS.map((stat, i) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="flex flex-col items-center text-center group"
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="flex flex-col items-center text-center group glass-card p-6 border border-white/5 hover:border-pitch/30 transition-all duration-300"
             >
               {/* Number */}
               <div
-                className="text-7xl md:text-8xl font-black font-display mb-3 tabular-nums transition-all duration-300 group-hover:scale-105"
+                className="text-5xl sm:text-6xl md:text-7xl font-black font-display mb-2 tabular-nums transition-all duration-300 group-hover:scale-105"
                 style={{
                   color: stat.color,
-                  textShadow: `0 0 40px ${stat.color}40`,
-                  filter: `drop-shadow(0 0 10px ${stat.color}30)`,
+                  textShadow: `0 0 35px ${stat.color}40`,
                 }}
               >
                 <CountUp end={stat.end} />
@@ -95,13 +93,15 @@ export function StatsSection() {
               </div>
 
               {/* Divider line */}
-              <div className="w-16 h-0.5 mb-3 rounded-full transition-all duration-300 group-hover:w-24"
-                style={{ background: stat.color, opacity: 0.5 }} aria-hidden="true" />
+              <div className="w-12 h-0.5 mb-3 rounded-full transition-all duration-300 group-hover:w-20"
+                style={{ background: stat.color, opacity: 0.6 }} aria-hidden="true" />
 
-              <div className="text-xs font-bold uppercase tracking-[0.25em] font-mono"
-                style={{ color: `${stat.color}cc` }}>
+              <span className="text-sm font-bold uppercase tracking-wider text-floodlight mb-0.5">
                 {stat.label}
-              </div>
+              </span>
+              <span className="text-[10px] font-mono text-floodlight/50 uppercase">
+                {stat.sub}
+              </span>
             </motion.div>
           ))}
         </div>

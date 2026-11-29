@@ -1,6 +1,8 @@
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, Zap } from 'lucide-react';
+import { ScheduleModal } from './ScheduleModal';
 
 const FIXTURES = [
   {
@@ -45,6 +47,8 @@ const FIXTURES = [
 ];
 
 export function FixturesSection() {
+  const [isScheduleOpen, setIsScheduleOpen] = useState(false);
+
   return (
     <section className="py-24 bg-concourse relative overflow-hidden">
       {/* Faint top divider */}
@@ -81,16 +85,8 @@ export function FixturesSection() {
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="glass-card p-6 group cursor-pointer relative overflow-hidden"
+              onClick={() => setIsScheduleOpen(true)}
             >
-              {/* Hot badge */}
-              {match.hot && (
-                <div className="absolute top-4 right-4 flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider"
-                  style={{ background: 'rgba(194,59,59,0.15)', border: '1px solid rgba(194,59,59,0.3)', color: '#C23B3B' }}>
-                  <Zap size={9} aria-hidden="true" />
-                  Hot
-                </div>
-              )}
-
               {/* Hover Glow */}
               <div className="absolute inset-0 bg-gradient-to-br from-pitch/10 via-transparent to-signal-amber/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" aria-hidden="true" />
 
@@ -99,15 +95,24 @@ export function FixturesSection() {
                 style={{ background: 'linear-gradient(90deg, #10b981, #E8A33D)' }} aria-hidden="true" />
 
               <div className="relative z-10 flex flex-col h-full">
-                {/* Group badge */}
-                <div className="flex items-center justify-between mb-5">
+                {/* Group badge and status */}
+                <div className="flex items-center justify-between mb-5 gap-2">
                   <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"
                     style={{ background: 'rgba(232,163,61,0.1)', border: '1px solid rgba(232,163,61,0.2)', color: '#E8A33D' }}>
                     {match.group}
                   </span>
-                  <span className="text-[9px] font-mono text-floodlight/30 uppercase tracking-wider">
-                    {match.status}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {match.hot && (
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider"
+                        style={{ background: 'rgba(194,59,59,0.15)', border: '1px solid rgba(194,59,59,0.3)', color: '#C23B3B' }}>
+                        <Zap size={9} aria-hidden="true" />
+                        Hot
+                      </span>
+                    )}
+                    <span className="text-[9px] font-mono text-floodlight/40 uppercase tracking-wider">
+                      {match.status}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Teams */}
@@ -142,9 +147,17 @@ export function FixturesSection() {
         </div>
 
         <div className="mt-12 text-center">
-          <button className="btn-ghost btn-sm">View Full Schedule →</button>
+          <button
+            onClick={() => setIsScheduleOpen(true)}
+            className="btn-ghost btn-sm group inline-flex items-center gap-1.5"
+          >
+            <span>View Full Schedule</span>
+            <span className="text-signal-amber group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </button>
         </div>
       </div>
+
+      <ScheduleModal isOpen={isScheduleOpen} onClose={() => setIsScheduleOpen(false)} />
     </section>
   );
 }
