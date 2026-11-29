@@ -12,7 +12,7 @@ interface PulseLineProps {
 
 const STATUS_CONFIG = {
   calm: {
-    color: '#1F6E43', // pitch green
+    color: '#10b981', // pitch emerald
     text: 'Calm',
   },
   busy: {

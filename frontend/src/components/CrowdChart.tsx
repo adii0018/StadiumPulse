@@ -87,8 +87,8 @@ export function CrowdChart({ snapshots }: CrowdChartProps) {
           <XAxis dataKey="name" tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis domain={[0, 100]} tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11 }} axisLine={false} tickLine={false} />
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
-          <ReferenceLine y={80} stroke="#FF6D00" strokeDasharray="4 4" label={{ value: 'Warning 80%', fill: '#FF6D00', fontSize: 10, position: 'insideTopLeft' }} />
-          <ReferenceLine y={92} stroke="#CC0001" strokeDasharray="4 4" label={{ value: 'Critical 92%', fill: '#CC0001', fontSize: 10, position: 'insideTopLeft' }} />
+          <ReferenceLine y={80} stroke="#E8A33D" strokeDasharray="4 4" label={{ value: 'Warning 80%', fill: '#E8A33D', fontSize: 10, position: 'insideTopLeft' }} />
+          <ReferenceLine y={92} stroke="#C23B3B" strokeDasharray="4 4" label={{ value: 'Critical 92%', fill: '#C23B3B', fontSize: 10, position: 'insideTopLeft' }} />
           <Bar dataKey="value" radius={[4, 4, 0, 0]} maxBarSize={40}>
             {chartData.map((entry, index) => (
               <Cell key={`cell-${index}`} fill={getSeverityColor(entry.value)} />

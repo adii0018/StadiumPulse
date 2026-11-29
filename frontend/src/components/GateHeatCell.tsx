@@ -36,8 +36,8 @@ export function GateHeatCell({ snapshot }: GateHeatCellProps) {
               snapshot.trend === 'rising'
                 ? '#C23B3B'
                 : snapshot.trend === 'falling'
-                ? '#1F6E43'
-                : 'rgba(255, 255, 255, 0.3)',
+                ? '#10b981'
+                : 'rgba(255, 255, 255, 0.4)',
           }}
           aria-label={`Trend: ${snapshot.trend}`}
         >
